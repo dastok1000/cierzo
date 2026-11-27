@@ -94,3 +94,35 @@
     }
   };
 })();
+
+
+// Geometría del brazo de la catapulta (sprite nativo 186x96, dispara a la DERECHA; east = espejo x).
+// Rotaciones en radianes con el sentido del canvas (positivo = horario en pantalla). Brazo en reposo = horizontal hacia atrás.
+// Se carga aquí (antes estaba solo en js/legacy, que no se incluye) para el fondo de reserva del menú en la versión web.
+(function () {
+  const rad = d => d * Math.PI / 180;
+  const C = CZ.Cat = {
+    PX: 99, PY: 41,            // pivote (DEIDARA-art.md)
+    STONE: [24, 31],           // centro de la piedra en catapult_loaded (sale de aquí)
+    // Polígono brazo+cubo(+piedra) recortado del sprite en runtime; el resto es chasis.
+    ARM_POLY: [[0, 0], [52, 0], [52, 37], [91, 37], [91, 52], [44, 52], [44, 76], [0, 76]],
+    // Armado (v0.2b): el brazo gira COCK° por grado de ángulo alrededor de COCK_ZERO (ahí queda horizontal).
+    // Más ángulo → cubo más bajo / viga más empinada. 15° ≈ +37° (cubo arriba), 85° ≈ −23° (cubo abajo, apenas roza la hierba).
+    // v0.2: COCK 0.33 sin offset (15→85 = 5°→28°, apenas visible). Siempre queda por debajo de release() → el barrido va hacia delante.
+    COCK: 0.85,
+    COCK_ZERO: 58,
+    FOLLOW: 0.35,              // rad que el brazo sigue tras soltar
+    cocked(angle) { return rad((C.COCK_ZERO - angle) * C.COCK); },
+    // La piedra sale cuando su velocidad tangencial (giro horario) apunta al ángulo de tiro:
+    // dirección pivote→piedra (y arriba) = ángulo + 90°.
+    release(angle) {
+      const sx = C.STONE[0] - C.PX, sy = C.STONE[1] - C.PY, d = Math.atan2(-sy, sx) * 180 / Math.PI;
+      return rad(d - 90 - angle);
+    },
+    // Punto de salida de la piedra relativo al ancla bottom-center del sprite (x espejado por facing f).
+    stoneLocal(rot, f) {
+      const sx = C.STONE[0] - C.PX, sy = C.STONE[1] - C.PY, c = Math.cos(rot), s = Math.sin(rot);
+      return { x: f * ((C.PX - 93) + sx * c - sy * s), y: (C.PY - 96) + sx * s + sy * c };
+    }
+  };
+})();

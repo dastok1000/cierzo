@@ -34,6 +34,10 @@ Si un soldado pega en el fuste, se agarra y sale una cuerda hasta un tirador en 
 
 La torre se sigue inclinando también mientras se apunta. Al llegar a ±22° gana el lado hacia el que cae.
 
+## Corrección de arranque para la versión web
+
+En la primera carga, un fondo de reserva del menú podía interrumpir el juego. Está corregido en esta versión web; la forma de jugar no cambia.
+
 ## Aviso
 
 Es un prototipo, sin garantía. Todos los derechos reservados.

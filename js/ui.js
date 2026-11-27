@@ -46,8 +46,11 @@
     if (!U.bgWorld) { const s = 12345; U.bgWorld = { terrain: CZ.Terrain.generate(s) }; }
     A.sky(ctx, G.time, 3);
     A.terrain(ctx, U.bgWorld.terrain);
-    A.catapult(ctx, 268, CZ.Terrain.GROUND, 0, 40, 0, false, G.time);
-    A.catapult(ctx, W - 268, CZ.Terrain.GROUND, 1, 40, 0, false, G.time);
+    // No llamar a A.catapult si falta CZ.Cat o si menuBg ya está (el return de arriba lo cubre).
+    if (CZ.Cat && !CZ.has('menuBg')) {
+      A.catapult(ctx, 268, CZ.Terrain.GROUND, 0, 40, 0, false, G.time);
+      A.catapult(ctx, W - 268, CZ.Terrain.GROUND, 1, 40, 0, false, G.time);
+    }
     A.flag(ctx, 64, CZ.Terrain.GROUND, A.COLORS[0], 3, G.time); A.flag(ctx, W - 64, CZ.Terrain.GROUND, A.COLORS[1], 3, G.time);
     ctx.fillStyle = 'rgba(10,8,20,0.35)'; ctx.fillRect(0, 0, W, H);
   }
