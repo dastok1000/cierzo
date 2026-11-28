@@ -38,6 +38,9 @@ CZ.T = {
   x_tilt_west: '← hacia el Ocaso', x_tilt_east: 'hacia el Alba →',
   x_how_ctrl_1: 'Ratón/táctil: pulsa, arrastra hacia atrás (tensión) y suelta. La flecha marca dirección y fuerza.',
   x_how_ctrl_2: 'Teclado: ← → / A D ángulo · ↑ ↓ / W S potencia · Mayús fino · Espacio: ¡Fuego! · Esc: Pausa',
+  x_how_ctrl_2_touch: 'Botones: flechas para ángulo y potencia · Fino · Fuego · Pausa. También puedes arrastrar la honda.',
   x_how_ctrl_3: 'Más cuerdas tuyas → la torre se inclina hacia tu lado; a 22° vuelca y ganas. Snipa a sus tiradores del puente.',
   x_version: 'v0.3 · pivote torre'
 };
+
+CZ.TH = function (desk, touch) { return (window.TouchUI && TouchUI.enabled) ? touch : desk; };

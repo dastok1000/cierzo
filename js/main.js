@@ -14,7 +14,9 @@
     const s = Math.min(aw / W, ah / H);
     cv.style.width = Math.floor(W * s) + 'px'; cv.style.height = Math.floor(H * s) + 'px';
   }
-  window.addEventListener('resize', fit); fit();
+  window.fitGame = fit;
+  window.addEventListener('resize', () => { if (!(window.TouchUI && TouchUI.enabled)) fit(); });
+  fit();
 
   function toWorld(e) {
     const r = cv.getBoundingClientRect();

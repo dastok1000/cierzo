@@ -86,7 +86,7 @@
     } else if (s === 'how') {
       panel(ctx, 200, 60, 880, 590, 0.85, true);
       text(ctx, T.menu_how, W / 2, 115, 40, '#ffd79a');
-      const lines = [T.how_1, T.how_2, T.how_3, T.how_4, T.x_wind_rule, '', T.x_how_ctrl_1, T.x_how_ctrl_2, T.x_how_ctrl_3];
+      const lines = [T.how_1, T.how_2, T.how_3, T.how_4, T.x_wind_rule, '', T.x_how_ctrl_1, CZ.TH(T.x_how_ctrl_2, T.x_how_ctrl_2_touch), T.x_how_ctrl_3];
       lines.forEach((l, i) => text(ctx, l, W / 2, 175 + i * 40, i < 5 ? (i === 3 ? 16 : 21) : 16, i < 5 ? '#fff' : 'rgba(255,240,220,0.85)', 'center', i < 5 ? 'bold' : 'normal'));
       button(ctx, T.menu_back, bx, 560, bw, 50, () => U.go('menu'));
     } else if (s === 'options') {
