@@ -102,7 +102,7 @@
   function updateFSLabel() {
     const b = document.getElementById('touch-fs');
     if (!b) return;
-    b.textContent = document.fullscreenElement ? 'Salir' : 'Pantalla completa';
+    b.textContent = document.fullscreenElement ? 'Ventana' : 'Pantalla completa';
   }
 
   function btn(id, label, cls) {
