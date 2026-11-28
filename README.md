@@ -34,6 +34,13 @@ Si un soldado pega en el fuste, se agarra y sale una cuerda hasta un tirador en 
 
 La torre se sigue inclinando también mientras se apunta. Al llegar a ±22° gana el lado hacia el que cae.
 
+
+## Controles táctiles (móvil)
+
+En un teléfono o tablet aparecen botones en pantalla para todo lo que hace el teclado: mover el foco en los menús, confirmar, atrás, pausa, apuntar (ángulo y potencia), ajuste fino y disparar. Un toque equivale a una pulsación; mantener el botón es como mantener la tecla, sin repeticiones de más. Puedes mover y disparar a la vez (multitoque). El arrastre de la honda en el canvas sigue funcionando. El teclado no cambia.
+
+Al primer toque —o con el botón «Pantalla completa»— se pide pantalla completa y, si el navegador lo permite, se bloquea la orientación en horizontal. En vertical verás el aviso «Gira el móvil». No hay scroll ni zoom con el doble toque.
+
 ## Corrección de arranque para la versión web
 
 En la primera carga, un fondo de reserva del menú podía interrumpir el juego. Está corregido en esta versión web; la forma de jugar no cambia.

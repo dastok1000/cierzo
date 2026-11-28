@@ -6,7 +6,12 @@
   let aiming = false;
 
   function fit() {
-    const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    const ins = (window.TouchUI && TouchUI.enabled) ? TouchUI.insets() : { l: 0, r: 0, t: 0, b: 0 };
+    const wrap = document.getElementById('wrap');
+    if (wrap) wrap.style.padding = (window.TouchUI && TouchUI.enabled) ? (ins.t + 'px ' + ins.r + 'px ' + ins.b + 'px ' + ins.l + 'px') : '';
+    const aw = Math.max(1, window.innerWidth - ins.l - ins.r);
+    const ah = Math.max(1, window.innerHeight - ins.t - ins.b);
+    const s = Math.min(aw / W, ah / H);
     cv.style.width = Math.floor(W * s) + 'px'; cv.style.height = Math.floor(H * s) + 'px';
   }
   window.addEventListener('resize', fit); fit();
@@ -80,27 +85,32 @@
   cv.addEventListener('pointercancel', () => { if (aiming) cancel(); U.pressed = false; });
   cv.addEventListener('contextmenu', e => e.preventDefault());
 
-  window.addEventListener('keydown', e => {
+  function onKey(k, repeat, ev) {
     CZ.Sfx.ensure(); CZ.Music.unlock();
-    keys[e.code] = true;
-    const k = e.code;
-    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(k)) e.preventDefault();
+    keys[k] = true;
+    if (ev && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(k)) ev.preventDefault();
     const inMenu = G.screen !== 'play' || G.overlay || G.phase === 'over';
     if (G.screen === 'play' && (k === 'Escape' || k === 'KeyP') && G.phase !== 'over') {
       G.overlay = G.overlay ? null : 'pause'; U.focus = 0; aiming = false; return;
     }
     if (inMenu) {
       const n = U.buttons.length; if (!n) return;
-      if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'KeyS' || k === 'Tab') { U.focus = (U.focus + 1) % n; U.mouse = { x: -1, y: -1 }; CZ.Sfx.click(); e.preventDefault(); }
+      if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'KeyS' || k === 'Tab') { U.focus = (U.focus + 1) % n; U.mouse = { x: -1, y: -1 }; CZ.Sfx.click(); if (ev) ev.preventDefault(); }
       if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'KeyW') { U.focus = (U.focus - 1 + n) % n; U.mouse = { x: -1, y: -1 }; CZ.Sfx.click(); }
       if (k === 'Enter' || k === 'Space') { const b = U.buttons[Math.min(U.focus, n - 1)]; if (b) { CZ.Sfx.click(); b.action(); } }
       if (k === 'Escape' && G.screen !== 'menu' && G.screen !== 'play') U.go('menu');
       return;
     }
-    if ((k === 'Space' || k === 'Enter') && humanAiming() && !e.repeat) G.fire();
+    if ((k === 'Space' || k === 'Enter') && humanAiming() && !repeat) G.fire();
     if (humanAiming() && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD', 'KeyW', 'KeyS'].includes(k)) U.kbAim = true;
-  });
+  }
+  window.addEventListener('keydown', e => { onKey(e.code, e.repeat, e); });
   window.addEventListener('keyup', e => { keys[e.code] = false; });
+  // Misma lógica que el teclado: un toque = un flanco; mantener no genera repeats.
+  CZ.TouchKeys = {
+    press(code) { if (keys[code]) return; onKey(code, false, null); },
+    release(code) { keys[code] = false; },
+  };
 
   function input() {
     if (!humanAiming()) return null;
@@ -146,6 +156,7 @@
     CZ.Music.target(G.screen === 'play' ? 'battle' : 'menu');
     CZ.Music.tick(dt);
     U.draw(ctx);
+    if (window.TouchUI && TouchUI.enabled) TouchUI.sync();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
